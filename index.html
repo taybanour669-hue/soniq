@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SONIQ One | سماعات عزل الضوضاء الذكية</title>
+  <!-- استدعاء خط عربي هندسي حديث -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-main: #0B0D11;
+      --bg-card: #14171F;
+      --bg-card-hover: #1B202B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent: #38BDF8;
+      --accent-hover: #0EA5E9;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* الشريط العلوي */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 17, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #061018;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: transform 0.2s, background-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* القسم الافتتاحي Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--text-secondary);
+      padding-bottom: 2px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* مساحة عرض المنتج */
+    .product-visual {
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.16) 0%, rgba(20, 23, 31, 0.4) 70%);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      height: 380px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* شكل سماعة تجريدي بـ CSS/SVG قابل للاستبدال بصورة حقيقية */
+    .headphone-mockup {
+      width: 180px;
+      height: 180px;
+      transition: all 0.4s ease;
+    }
+
+    .visual-caption {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* قسم المزايا */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2rem;
+      transition: transform 0.3s, background-color 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background-color: var(--bg-card-hover);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      font-size: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* قسم التصميم والمواصفات */
+    .specs-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .specs-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item h4 {
+      font-size: 1.6rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* قسم اختيار اللون والطلب */
+    .order-card {
+      background: linear-gradient(145deg, #14171F 0%, #0F1218 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .color-options {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .color-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .color-btn.active {
+      border-color: var(--accent);
+      transform: scale(1.15);
+    }
+
+    .selected-color-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .box-contents {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+
+    .guarantee-note {
+      display: block;
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* التذييل */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2.5rem 0;
+      margin-top: 3rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* التجاوب مع الجوال */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero, .specs-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero p {
+        margin: 0 auto 2rem;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .specs-stats {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">SONIQ<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">المزايا</a></li>
+        <li><a href="#design">التصميم</a></li>
+        <li><a href="#order">الألوان والطلب</a></li>
+      </ul>
+      <a href="#order" class="btn-primary">اطلب الآن</a>
+    </div>
+  </header>
+
+  <!-- القسم الافتتاحي -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">الجيل الجديد • SONIQ One</span>
+        <h1>اعزل ضجيج العالم. اسمع ما يهمك فقط.</h1>
+        <p>هندسة صوتية فائقة النقاء مع تقنية عزل الضوضاء التكيفي وبطارية تدوم حتى 40 ساعة من التركيز المتواصل.</p>
+        <div class="hero-actions">
+          <a href="#order" class="btn-primary">اطلب نسختك الآن — 899 ر.س</a>
+          <a href="#features" class="btn-secondary">اكتشف المواصفات التقنية ↓</a>
+        </div>
+      </div>
+
+      <div class="product-visual">
+        <!-- رسم توضيحي للسماعة يتغير لونه عند اختيار اللون في الأسفل (يمكن استبداله بصورة PNG) -->
+        <svg id="headphoneSvg" class="headphone-mockup" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 110C40 65.8172 66.8629 30 100 30C133.137 30 160 65.8172 160 110" stroke="#262B36" stroke-width="14" stroke-linecap="round"/>
+          <rect x="26" y="96" width="28" height="58" rx="14" fill="#262B36" stroke="#38BDF8" stroke-width="2"/>
+          <rect x="146" y="96" width="28" height="58" rx="14" fill="#262B36" stroke="#38BDF8" stroke-width="2"/>
+        </svg>
+        <p class="visual-caption" id="heroColorNote">الإصدار المعروض: أسود فحمي (Obsidian Black)</p>
+      </div>
+    </section>
+
+    <!-- قسم المزايا -->
+    <section id="features" class="section">
+      <div class="section-header">
+        <h2>مصممة لتمنحك مساحة تركيز خاصة</h2>
+        <p>كل تفصيل في SONIQ One تم تطويره ليجمع بين الأداء الصوتي الاحترافي والراحة اليومية.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>عزل ضوضاء ذكي (Adaptive ANC)</h3>
+          <p>يحجب 98% من الضوضاء المحيطة تلقائياً سواء كنت في مقهى مزدحم أو على متن طائرة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>بطارية تدوم 40 ساعة</h3>
+          <p>أسبوع كامل من الاستخدام بشحنة واحدة، مع شحن سريع يمنحك 5 ساعات خلال 10 دقائق فقط.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>راحة لا تُشعرك بوجودها</h3>
+          <p>وسائد أذن من الإسفنج الذكي مغطاة بجلد ناعم وهيكل خفيف الوزن مصمم لساعات العمل الطويلة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم التصميم والمواصفات -->
+    <section id="design" class="section">
+      <div class="specs-box">
+        <div>
+          <span class="badge">الحرفية الهندسية</span>
+          <h2 style="font-size: 1.9rem; margin-bottom: 1rem;">تصميم هندسي يجمع بين المتانة والأناقة.</h2>
+          <p style="color: var(--text-secondary);">صُنع هيكل SONIQ One من الألمنيوم المؤكسد المقاوم للخدش مع مفصلات قابلة للطي بدقة انسيابية، لترافقك في مكتبك وسفرك دون أن تشغل حيزاً.</p>
+          
+          <div class="specs-stats">
+            <div class="stat-item">
+              <h4>240g</h4>
+              <span>وزن فائق الخفة</span>
+            </div>
+            <div class="stat-item">
+              <h4>40mm</h4>
+              <span>مكبرات صوت ديناميكية</span>
+            </div>
+            <div class="stat-item">
+              <h4>BT 5.4</h4>
+              <span>اتصال فوري مستقر</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.15); border-radius: 16px; padding: 2rem; text-align: center;">
+          <p style="color: var(--text-secondary); font-size: 0.9rem;">
+            مساحة مخصصة لصورة تفصيلية للمنتج<br>
+            (يمكنك إضافة صورة Mockup للهيكل المعدني هنا)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم اختيار اللون والطلب النهائي -->
+    <section id="order" class="section">
+      <div class="order-card">
+        <h2 style="font-size: 2rem; margin-bottom: 0.5rem;">اختر اللون الذي يعبر عن أسلوبك</h2>
+        <p style="color: var(--text-secondary);">متوفرة بثلاثة ألوان عصرية مطفية مقاومة للبصمات</p>
+
+        <div class="color-options">
+          <button class="color-btn active" style="background-color: #262B36;" data-color="#262B36" data-name="أسود فحمي (Obsidian Black)" aria-label="أسود فحمي"></button>
+          <button class="color-btn" style="background-color: #CBD5E1;" data-color="#CBD5E1" data-name="فضي تيتانيوم (Titanium Silver)" aria-label="فضي تيتانيوم"></button>
+          <button class="color-btn" style="background-color: #D6C7B2;" data-color="#D6C7B2" data-name="رملي مطفي (Warm Sand)" aria-label="رملي مطفي"></button>
+        </div>
+        <div class="selected-color-label" id="selectedColorText">اللون المختار: أسود فحمي (Obsidian Black)</div>
+
+        <div class="box-contents">
+          محتويات العلبة: السماعة + حقيبة حمل صلبة + كابل شحن USB-C + كابل صوت 3.5mm
+        </div>
+
+        <div>
+          <button class="btn-primary" id="orderBtn" style="padding: 0.9rem 2.5rem; font-size: 1.05rem;">
+            أكمل الطلب الآن — 899 ر.س
+          </button>
+          <span class="guarantee-note">شحن مجاني وسريع • ضمان لمدة عامين</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- التذييل -->
+  <footer>
+    <div class="container footer-content">
+      <div class="logo" style="font-size: 1.2rem;">SONIQ<span>.</span></div>
+      <div>© 2026 SONIQ Audio. مشروع تصميم وتطوير واجهات.</div>
+    </div>
+  </footer>
+
+  <!-- كود التفاعل JavaScript -->
+  <script>
+    const colorButtons = document.querySelectorAll('.color-btn');
+    const selectedColorText = document.getElementById('selectedColorText');
+    const heroColorNote = document.getElementById('heroColorNote');
+    const headphoneSvg = document.getElementById('headphoneSvg');
+    const orderBtn = document.getElementById('orderBtn');
+
+    let currentColorName = 'أسود فحمي (Obsidian Black)';
+
+    colorButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        colorButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const hex = btn.getAttribute('data-color');
+        currentColorName = btn.getAttribute('data-name');
+
+        selectedColorText.textContent = `اللون المختار: ${currentColorName}`;
+        heroColorNote.textContent = `الإصدار المعروض: ${currentColorName}`;
+
+        // تحديث لون رسم السماعة
+        headphoneSvg.querySelector('path').setAttribute('stroke', hex);
+        headphoneSvg.querySelectorAll('rect').forEach(rect => {
+          rect.setAttribute('fill', hex);
+        });
+      });
+    });
+
+    orderBtn.addEventListener('click', () => {
+      alert(`تمت إضافة سماعة SONIQ One باللون (${currentColorName}) إلى سلة الطلب بنجاح!`);
+    });
+  </script>
+</body>
+</html>
